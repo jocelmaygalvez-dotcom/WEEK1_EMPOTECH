@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Empowerment Technology Weekly Assessment</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 15px rgba(0,0,0,0.1);
+}
+
+.header{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.header h1{
+    color:#0d47a1;
+    margin-bottom:5px;
+}
+
+.header h2{
+    margin-top:0;
+    color:#444;
+}
+
+.student-info{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.student-info input{
+    padding:10px;
+    width:100%;
+}
+
+.question{
+    margin-bottom:20px;
+    padding:15px;
+    border-left:5px solid #1976d2;
+    background:#fafafa;
+}
+
+.question p{
+    font-weight:bold;
+}
+
+label{
+    display:block;
+    margin:5px 0;
+}
+
+button{
+    background:#1976d2;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    font-size:16px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0d47a1;
+}
+
+.result{
+    margin-top:25px;
+    padding:20px;
+    background:#e3f2fd;
+    border-radius:10px;
+    text-align:center;
+    display:none;
+}
+
+.correct{
+    color:green;
+    font-weight:bold;
+}
+
+.wrong{
+    color:red;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+    <h1>BADAS NATIONAL HIGH SCHOOL</h1>
+    <h2>Empowerment Technology Weekly Assessment</h2>
+    <p><strong>Topic:</strong> Online Creation Tools and Facebook Page Management</p>
+</div>
+
+<div class="student-info">
+    <input type="text" placeholder="Student Name">
+    <input type="text" placeholder="Section">
+</div>
+
+<form id="quizForm">
+
+<div id="questions"></div>
+
+<center>
+<button type="button" onclick="checkAnswers()">Submit Assessment</button>
+</center>
+
+</form>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+
+const questions = [
+
+["Which tool is commonly used for creating posters, infographics, and presentations?",
+["A. Wix","B. Canva","C. CapCut","D. WordPress"]],
+
+["Which platform is designed for collaborative presentations with real-time teamwork?",
+["A. Powtoon","B. Microsoft PowerPoint Online","C. Google Slides","D. Animaker"]],
+
+["Which tool is known for user-friendly video editing with AI features?",
+["A. CapCut","B. Wix","C. Genially","D. Canva"]],
+
+["Which website creation platform requires no coding skills?",
+["A. WordPress","B. Wix","C. CapCut","D. Powtoon"]],
+
+["What is the primary use of Articulate 360?",
+["A. Graphic design","B. Website creation","C. Interactive courses","D. Video editing"]],
+
+["Which tool is classified as an animation platform?",
+["A. Canva","B. WordPress","C. Powtoon","D. Google Workspace"]],
+
+["Which of the following is included in the Top 5 Most Popular ICT Content Creation Tools in 2025?",
+["A. Animaker","B. Wix","C. ChatGPT","D. Adobe Express"]],
+
+["Which evaluation criterion focuses on how easy a tool is to learn and operate?",
+["A. Accessibility","B. Ease of Use","C. Output Quality","D. Collaboration"]],
+
+["What is the minimum posting requirement for the Facebook Page project?",
+["A. 1 post per week","B. 2–3 posts per week","C. 5 posts per week","D. 1 post per month"]],
+
+["What is the target number of followers within three months?",
+["A. 200","B. 300","C. 400","D. 500"]],
+
+["Why is Canva popular among beginners?",
+["A. It requires coding","B. It only creates videos","C. It provides templates and easy-to-use features","D. It has no collaboration tools"]],
+
+["Why is Google Workspace valuable for teams?",
+["A. It works only offline","B. It supports cloud-based collaboration","C. It creates animations","D. It edits videos professionally"]],
+
+["What is the purpose of using proper citations on a Facebook Page?",
+["A. To increase followers quickly","B. To practice digital citizenship and ethics","C. To reduce page reach","D. To make posts longer"]],
+
+["Why should students avoid purchasing followers?",
+["A. It is an unethical promotion method","B. It improves engagement too much","C. It is required by Facebook","D. It increases costs only"]],
+
+["What is the main purpose of monthly progress reports?",
+["A. To record page growth and engagement","B. To create more graphics","C. To reduce posting frequency","D. To advertise products"]],
+
+["Why are polls and quizzes recommended content types?",
+["A. They discourage interaction","B. They increase audience engagement","C. They replace educational content","D. They reduce page activity"]],
+
+["What makes Articulate 360 an industry-standard e-learning tool?",
+["A. It specializes in interactive courses","B. It creates social media posts only","C. It is free from internet use","D. It focuses only on graphics"]],
+
+["Why is consistency important in posting content?",
+["A. It reduces audience reach","B. It helps maintain audience interest and growth","C. It eliminates the need for quality content","D. It guarantees 500 followers immediately"]],
+
+["A group wants to create an infographic about digital citizenship. Which tool is most appropriate?",
+["A. Canva","B. CapCut","C. Wix","D. WordPress"]],
+
+["A teacher wants students to work on the same presentation simultaneously. Which platform should they use?",
+["A. Google Slides","B. Powtoon","C. Animaker","D. CapCut"]],
+
+["If you need to create a tutorial video, which tool would be most suitable?",
+["A. Genially","B. CapCut","C. Wix","D. Canva"]],
+
+["Which action demonstrates responsible digital citizenship?",
+["A. Copying articles without credit","B. Using fake accounts","C. Citing information sources properly","D. Buying followers"]],
+
+["A group wants to build a website without learning programming. Which platform should they choose?",
+["A. Adobe Premiere Pro","B. Wix","C. Powtoon","D. ChatGPT"]],
+
+["Which content type is best for summarizing ICT lessons visually?",
+["A. Infographic","B. Poll","C. Cover Photo","D. Profile Picture"]],
+
+["A group earned 450 followers after three months. What performance level did they achieve?",
+["A. Beginning","B. Developing","C. Satisfactory","D. Proficient"]],
+
+["A student wants AI assistance in lesson planning. Which tool category should be used?",
+["A. Animation","B. Website Creation","C. AI Content Creation","D. Presentation"]],
+
+["Which pair of tools belongs to the Animation category?",
+["A. Canva and Wix","B. Powtoon and Animaker","C. CapCut and Canva","D. Google Slides and Wix"]],
+
+["A page receives many views but very few comments. Which area needs improvement?",
+["A. Page Design","B. Audience Engagement","C. Follower Growth","D. Accessibility"]],
+
+["Which of the following best distinguishes Google Workspace from Canva?",
+["A. Collaboration vs Design","B. Canva cloud-based only","C. Canva only videos","D. Google Workspace only websites"]],
+
+["Which action would most likely violate digital ethics?",
+["A. Sharing original content","B. Using citations","C. Posting plagiarized material","D. Responding to comments"]],
+
+["Which evaluation criterion would be most important when selecting a tool for group work?",
+["A. Cost only","B. Collaboration features","C. Profile picture quality","D. Number of followers"]],
+
+["A page has excellent content but inconsistent posting. Which rubric area is weakest?",
+["A. Consistency of Posting","B. Digital Citizenship","C. Audience Engagement","D. Page Design"]],
+
+["Why might a group choose WordPress over Wix?",
+["A. WordPress is highly customizable","B. Wix does not support websites","C. WordPress is an animation tool","D. Wix is only for presentations"]],
+
+["Which strategy is MOST ethical for achieving 500 followers?",
+["A. Buying followers","B. Creating fake accounts","C. Consistently posting quality educational content","D. Spamming groups"]],
+
+["Which Facebook Page would likely receive the highest rubric score?",
+["A. Attractive design but copied content","B. Consistent posting with accurate and original content","C. Many followers from fake accounts","D. Few posts but many advertisements"]],
+
+["Which tool would you recommend for creating an interactive online lesson?",
+["A. Articulate 360","B. Wix","C. CapCut","D. WordPress"]],
+
+["A group has limited budget and beginner-level skills. Which evaluation criterion should they prioritize?",
+["A. Cost and ease of use","B. Advanced coding features","C. Complex editing tools","D. Premium subscriptions only"]],
+
+["Which posting plan would most likely increase engagement?",
+["A. Once every month","B. Random content","C. Educational content with polls and videos","D. Advertisements only"]],
+
+["Which combination would best promote responsible digital engagement?",
+["A. Original content + proper citations + respectful interaction","B. Copying content + fake accounts","C. Spam posting + purchased followers","D. Frequent posting without accuracy"]],
+
+["If you were creating a Facebook Page portfolio for ICT, which approach would best demonstrate mastery of the course?",
+["A. One project only","B. Copied materials weekly","C. Original videos, infographics, reflections, and interaction","D. Follower count only"]]
+
+];
+
+const answers = [
+"B","C","A","B","C","C","C","B","B","D",
+"C","B","B","A","A","B","A","B","A","A",
+"B","C","B","A","D","C","B","B","A","C",
+"B","A","A","C","B","A","A","C","A","C"
+];
+
+const container = document.getElementById("questions");
+
+questions.forEach((q,index)=>{
+let html = `
+<div class="question">
+<p>${index+1}. ${q[0]}</p>
+`;
+
+q[1].forEach((opt,i)=>{
+let letter=["A","B","C","D"][i];
+html += `
+<label>
+<input type="radio" name="q${index}" value="${letter}">
+${opt}
+</label>`;
+});
+
+html += `</div>`;
+container.innerHTML += html;
+});
+
+function checkAnswers(){
+
+let score=0;
+
+answers.forEach((ans,index)=>{
+let selected=document.querySelector(`input[name=q${index}]:checked`);
+
+if(selected && selected.value===ans){
+score++;
+}
+});
+
+let percent=((score/40)*100).toFixed(2);
+
+document.getElementById("result").style.display="block";
+document.getElementById("result").innerHTML=
+`
+<h2>Assessment Result</h2>
+<h3>Score: ${score} / 40</h3>
+<h3>Percentage: ${percent}%</h3>
+<h3>${percent>=75 ? "PASSED ✅" : "FAILED ❌"}</h3>
+`;
+}
+</script>
+
+</body>
+</html>
